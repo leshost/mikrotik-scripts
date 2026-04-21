@@ -2,6 +2,12 @@
 # Downloads DROP list and populates address-list "spamhaus-drop"
 # Schedule: once per day
 
+# Add this rules to Firewall:
+# /ip firewall raw
+# add chain=prerouting src-address-list=spamhaus-drop action=drop comment="DROP inbound"
+# add chain=prerouting dst-address-list=spamhaus-drop action=drop comment="DROP outbound"
+# add chain=output dst-address-list=spamhaus-drop action=drop comment="DROP router output"
+
 # Step 1: Download the list
 /tool/fetch url="https://www.spamhaus.org/drop/drop.txt" dst-path=drop.txt
 
